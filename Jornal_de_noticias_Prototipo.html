@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <title>Noticias de hoje</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      
+    }
+
+    body {
+      background: #e9e6df;
+      font-family: "Cormorant Garamond", serif;
+      color: #4d3826;
+      padding: 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: url(fundo_fundo.jpg);
+    }
+
+    .pagina {
+      width: 100%;
+      flex: 1;
+      
+      margin: 0 auto;
+      background: #e8d8b0;
+      padding: 18px 22px 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pagina::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.18), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(115,86,53,0.08), transparent 28%),
+        radial-gradient(circle at center, rgba(255,255,255,0.05), transparent 35%);
+      pointer-events: none;
+    }
+
+    .linha-topo {
+      border-top: 2px solid #6a4f35;
+      margin-bottom: 8px;
+    }
+
+    .cabecalho {
+      display: grid;
+      grid-template-columns: 92px 1fr 92px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .info-lateral {
+      font-size: 10px;
+      line-height: 1.05;
+      text-align: center;
+      color: #5d4631;
+    }
+
+    .titulo-jornal {
+      font-family: "UnifrakturMaguntia", serif;
+      text-align: center;
+      font-size: 48px;
+      line-height: 1;
+      color: #4a3728;
+      letter-spacing: 0.5px;
+    }
+
+    .barra-info {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr 1fr;
+      border-top: 1.5px solid #6a4f35;
+      border-bottom: 1.5px solid #6a4f35;
+      padding: 5px 0;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #58412d;
+      margin-bottom: 14px;
+    }
+
+    .barra-info .centro {
+      text-align: center;
+    }
+
+    .barra-info .direita {
+      text-align: right;
+    }
+
+    .conteudo {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr 1fr 0.9fr;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .coluna {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bloco {
+      border: 1.5px solid #70553a;
+      padding: 8px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .sem-borda {
+      border: none;
+      padding: 0;
+      background: transparent;
+    }
+
+    .manchete {
+      font-size: 22px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #57412d;
+    }
+
+    .subtitulo {
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: #5a4330;
+    }
+
+    .chamada {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      color: #5a4330;
+    }
+
+    .texto {
+      font-size: 12px;
+      line-height: 1.05;
+      text-align: justify;
+    }
+
+    .texto p + p {
+      margin-top: 6px;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-size: 30px;
+      line-height: 0.78;
+      padding-right: 4px;
+      font-weight: 700;
+    }
+
+    .texto-menor {
+      font-size: 11px;
+      line-height: 1.05;
+      text-align: justify;
+    }
+
+    .duas-partes {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .caixa-escura {
+      background: #715839;
+      color: #efdfb7;
+      border: 1.5px solid #70553a;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .caixa-escura h3 {
+      font-size: 18px;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .anuncio {
+      border: 1.5px solid #70553a;
+      padding: 8px;
+      background: rgba(255,255,255,0.08);
+      text-align: center;
+    }
+
+    .anuncio h4 {
+      font-size: 15px;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      color: #56402d;
+    }
+
+    .anuncio p {
+      font-size: 11px;
+      line-height: 1.05;
+    }
+
+    .imagem {
+      width: 100%;
+      display: block;
+      border: 1.5px solid #70553a;
+      padding: 4px;
+      background: rgba(255,255,255,0.12);
+      filter: grayscale(100%) sepia(55%) contrast(92%) brightness(92%);
+      mix-blend-mode: multiply;
+    }
+
+    .imagem-sem-borda {
+      width: 100%;
+      display: block;
+      filter: grayscale(100%) sepia(55%) contrast(92%) brightness(92%);
+      mix-blend-mode: multiply;
+    }
+
+    .rodape-duplo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .video-box {
+      border: 1.5px solid #70553a;
+      padding: 8px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .video-box h3 {
+      font-size: 15px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: #56402d;
+      text-align: center;
+    }
+
+    .video-box p {
+      font-size: 11px;
+      text-align: justify;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .video-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: #f0dfb7;
+      background: #715839;
+      border: 1px solid #5c432e;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .video-link:hover {
+      background: #5e472f;
+    }
+
+    .numero-topo {
+      font-size: 10px;
+      text-align: right;
+      margin-bottom: 4px;
+      color: #5d4631;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .imagem1_coluna3{
+      transparece
+    }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <div class="linha-topo"></div>
+
+    <div class="cabecalho">
+      <div class="info-lateral">
+        Diaria Grande<br>
+        Circulação<br>
+        Em São paulo
+      </div>
+
+      <h1 class="titulo-jornal">DAILY NEWS TODAY</h1>
+
+      <div class="info-lateral">
+        Lorem Ipsum,<br>
+        Vida Historia,<br>
+        Paginas 13 e 14
+      </div>
+    </div>
+
+    <div class="barra-info">
+      <div>Vol. 127 - No. 39</div>
+      <div class="centro">São paulo, Segunda feira, junhio 17, 1954 - 48 paginas em 4 seções</div>
+      <div class="direita">Preço 2R$ reais</div>
+    </div>
+
+    <div class="conteudo">
+      <!-- COLUNA 1 -->
+      <div class="coluna">
+        <div class="sem-borda">
+          <h2 class="manchete">Historial de Noticias</h2>
+
+          <div class="duas-partes">
+            <img src="desco.png" alt="" class="imagem">
+
+            <div class="bloco">
+              <h3 class="subtitulo">Reunião pública amanhã</h3>
+              <div class="texto-menor">
+               O mesmo homem, o mesmo silêncio, o mesmo medo ao amanhecer. Os moradores permanecem incertos se o evento é sobrenatural ou psicológico.
+              </div>
+            </div>
+          </div>
+
+          <div class="texto" style="margin-top:   ">
+            <p class="dropcap">
+              Nas últimas semanas, diversos moradores têm relatado sonhos estranhos e semelhantes. Segundo testemunhas, um homem desconhecido aparece durante o sono, observando em silêncio.
+            </p>
+            <p>
+              “Ele não fala nada... só fica me olhando”, afirmou um dos moradores, visivelmente abalado. O fenômeno tem gerado preocupação, já que os relatos seguem um padrão: o mesmo homem, o mesmo ambiente escuro e a mesma sensação de medo ao acordar.
+            </p>
+            <p>
+              Especialistas ainda não sabem explicar o ocorrido. Alguns acreditam que pode ser apenas influência psicológica coletiva, enquanto outros não descartam algo mais incomum.
+            </p>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3 class="manchete" style="font-size: 18px;">Extra! Só na próxima semana!</h3>
+          <div class="texto-menor">
+            Mais três casos foram registrados esta semana!... Sobre o tal "Homen invasor"
+          </div>
+        </div>
+
+        <div class="rodape-duplo">
+          <div class="anuncio">
+            <h4>Welcome</h4>
+            <p>São Paulo</p>
+          </div>
+
+          <div class="anuncio">
+            <h4>O Homen Invasor</h4>
+            <p>Ele aparece para todos… mas ninguém sabe quem é...? ou sera que sim??</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUNA 2 -->
+      <div class="coluna">
+        <div class="caixa-escura">
+          <h3>Teoria sobrenatural</h3>
+        </div>
+
+        <div class="bloco">
+          <h3 class="subtitulo">TODAS AS INFORMAÇÔES</h3>
+          <div class="texto-menor">
+           A teoria do sobrenatural abrange fenômenos que desafiam as leis naturais e a ciência, frequentemente explicados por forças divinas, espirituais ou paranormais. Pode se referir a crenças teológicas de um Deus ativo, explicações psicológicas para o desconhecido, ou teorias de fãs sobre a série Supernatural, como o sacrifício de Sam/Dean ou finais alternativos.
+          </div>
+        </div>
+
+        <div class="caixa-escura">
+          <h3>Teoria psicológica</h3>
+        </div>
+
+        <div class="bloco">
+          <h3 class="subtitulo">Teoria psicológica</h3>
+          <div class="texto-menor">
+            As teorias da psicologia são conjuntos de ideias baseadas em evidências que explicam, descrevem e preveem pensamentos, emoções e comportamentos humanos. Elas funcionam como lentes para entender a mente e oferecem métodos distintos de intervenção, com abordagens principais incluindo a Psicanálise, Behaviorismo, Humanismo e a Teoria Cognitivo-Comportamental
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3 class="subtitulo">NUMERO TELEFONICO</h3>
+          <div style="font-size:22px; text-align:center; font-weight:700;">+55 47 994517335</div>
+          <div class="texto-menor" style="text-align:center; margin-top:5px;">24h service available</div>
+        </div>
+
+        <img src="tele.png" alt="Imagem decorativa" class="imagem">
+      </div>
+
+      <!-- COLUNA 3 -->
+      <div class="coluna">
+        <div class="bloco">
+          <h3 class="subtitulo">FIGURA MISTERIOSA</h3>
+          <img src="inv.png" alt="Imagem decorativa" class="imagem">
+          
+          
+        </div>
+
+        <div class="Image1_coluna3">
+           <img src=""> 
+        </div>
+        <div class="bloco">
+          <h3 class="subtitulo">O visitante dos sonhos</h3>
+          <div class="texto-menor">
+            O mesmo homem, o mesmo silêncio, o mesmo medo ao amanhecer. Os moradores permanecem incertos se o evento é sobrenatural ou psicológico.
+
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3 class="subtitulo"></h3>Nota pública</h3>
+          <div class="texto-menor">
+            As autoridades não confirmaram nenhuma investigação oficial, mas os relatos continuam a se espalhar de bairro para bairro de são paulo.
+          </div>
+        </div>
+
+        <div class="anuncio">
+          <h4>Anúncio</h4>
+          <p><i></i>
+Preço do Café Volta a Subir
+Pequeno resumo sobre aumento nos mercados.</i></p>
+        </div>
+      </div>
+
+      <!-- COLUNA 4: VIDEO -->
+      <div class="coluna">
+        <div class="numero-topo">Pagina 2</div>
+
+        <div class="video-box">
+          <h3>Vídeo</h3>
+          <p>
+            Gravação de testemunha do nossos Manos "canal Você Sabia?".
+          </p>
+          <a class="video-link" href="https://youtu.be/MxiWJxUsraY?si=gfNKupqaBD-ciKqr">Abrir vídeo</a>
+        </div>
+
+        <div class="bloco">
+          <h3 class="subtitulo">Resumo</h3>
+          <div class="texto-menor">
+           Suposto registro do invasor.
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3 class="subtitulo">Outro site de Noticias</h3>
+          <div class="texto-menor">
+          
+          <a class="video-link" href="copadomundo.html">Clique Aquí</a>
+        </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
